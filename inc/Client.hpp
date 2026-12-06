@@ -4,7 +4,8 @@
 #include <poll.h>
 #include <chrono>
 
-#define TIMEOUT 60000
+#define POLL_TIMEOUT 100
+#define CLIENT_TIMEOUT 60000
 
 using namespace std;
 
@@ -39,6 +40,7 @@ class Client
 
 		int										timer(chrono::steady_clock::time_point time_cur, chrono::steady_clock::time_point time_after_action);
 		void									setCgiResponse(string response);
+		void									setTimeout();
 		int										getClientFd();
 		string&									getClientAddr();
 		const ServerConfig&						getClientServer();

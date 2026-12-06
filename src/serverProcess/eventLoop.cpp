@@ -48,7 +48,7 @@ int eventLoop(ServerInfo &eloop)
 	while (1)
 	{
 		//getPfds().data() returns &pfds[0], one array with listen and client fds
-		int ready = poll(eloop.getPfds().data(), eloop.getPfds().size(), TIMEOUT);
+		int ready = poll(eloop.getPfds().data(), eloop.getPfds().size(), POLL_TIMEOUT);
 
 		if (ready == -1)
 		{
@@ -70,6 +70,8 @@ int eventLoop(ServerInfo &eloop)
 			
 			    if (fd == curCgi.getInFd())
 			    {
+			        Client &client = eloop.getClient(clientFd);
+			        client.setTimeout();
 			        int result = 1;
 			        if (revents & (POLLERR | POLLHUP | POLLNVAL))
 			            result = -1;
@@ -86,6 +88,7 @@ int eventLoop(ServerInfo &eloop)
 			    else if (fd == curCgi.getOutFd())
 			    {
 					Client &client = eloop.getClient(clientFd);	
+			        client.setTimeout();
 			        int result = 1;
 			        if (revents & (POLLERR | POLLNVAL))
 			            result = -1;
@@ -129,7 +132,9 @@ int eventLoop(ServerInfo &eloop)
 
 			Client &client = eloop.getClient(fd);
 
-			if (client.timer(chrono::steady_clock::now(), client.getTimeout()))
+			if ((revents == 0) &&
+			    client.getRequest().getParserState() != WAITING_CGI &&
+			    client.timer(chrono::steady_clock::now(), client.getTimeout()))
 			{
 				eloop.removeClient(i);
 				i--;
