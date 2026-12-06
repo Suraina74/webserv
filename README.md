@@ -88,4 +88,6 @@ accept()  →  something plugs in, connection now active
 [rfc9112:HTTP/1.1](https://datatracker.ietf.org/doc/html/rfc9112)
 [HTTP:The Definitive Guide](https://github.com/oxidation99/MyBooks-1/blob/master/HTTP%20The%20%20Definitive%20Guide.pdf)
 [rfc3875:CGI](https://datatracker.ietf.org/doc/html/rfc3875)
+
 # How is AI used
+Created the static website for our webserv.
