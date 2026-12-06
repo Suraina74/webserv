@@ -11,8 +11,8 @@
 #include <cstddef>
 #include <cctype>
 
-constexpr size_t MAX_REQUEST_LINE = 8192;
 // Max Body size
+constexpr size_t MAX_REQUEST_LINE = 8192;
 using namespace std;
 
 enum httpStatus
