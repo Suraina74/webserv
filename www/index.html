@@ -176,11 +176,6 @@
 </head>
 <body>
 
-<div class="ticker" aria-label="Server activity">
-  <div class="live"><i></i>LIVE</div>
-  <div class="ticker-window"><div class="ticker-track" id="ticker" aria-hidden="true"></div></div>
-</div>
-
 <div class="desktop">
   <div class="win outer">
     <div class="titlebar">
@@ -358,7 +353,6 @@
 const CHECKS = [
   { name: "index.html",     path: "/",                           expect: 200 },
   { name: "uploads/",       path: "/uploads/",                   expect: 200, note: "autoindex" },
-  { name: "hello.py",       path: "/cgi-bin/hello.py?name=home", expect: 200, note: "cgi" },
   { name: "a missing page", path: "/no-such-page",               expect: 404 },
   { name: "redirect",       path: "/redirect",                   expect: "redirect" },
 ];
@@ -366,13 +360,6 @@ const REASON = { 200: "OK", 201: "Created", 204: "No Content", 301: "Moved", 302
 
 let served = 0;
 const tick = [];
-
-function renderTicker() {
-  const items = (tick.length ? tick : ["warming up the server", "GET / HTTP/1.1", "POST /uploads", "DELETE /uploads/file.txt", "GET /cgi-bin/hello.py"])
-    .map(t => `<span>${t}</span><b>=^..^=</b>`).join("");
-  document.getElementById("ticker").innerHTML = items + items + items + items;  // repeated so the loop has no gap
-}
-renderTicker();
 
 const ul = document.getElementById("checks");
 CHECKS.forEach((c, i) => {
