@@ -1,28 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webserv Upload/Delete</title>
+    <link rel="icon" type="image/x-icon" href="icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Abel&family=DotGothic16&display=swap"
+      rel="stylesheet"
+    >
+  </head>
 
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>webserv upload/delete</title>
-	<link rel="icon" type="image/x-icon" href="icon.png">
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Abel&family=DotGothic16&display=swap" rel="stylesheet">
-</head>
-
-<body>
-	<main>
-		<ul class="tests">
-			<li>
-				<a href="index.html">Go back home</a>
-			</li>
-
-		</ul>
-		<h1>GIB CAT FILE</h1>
-		<p>This is where you can upload your files</p>
-		<form action="uploads" method="POST" enctype="multipart/form-data">
-			<pre>
+  <body>
+    <main>
+      <ul class="tests">
+        <li>
+          <a href="index.html">Go back home</a>
+        </li>
+      </ul>
+      <h1>GIB CAT FILE</h1>
+      <p>This is where you can upload your files</p>
+      <form action="uploads" method="POST" enctype="multipart/form-data">
+        <pre>
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⣤⣤⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣤⡤⠤⣦⢴⠟⠋⠁⠀⢻⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⣀⣀⣀⣠⡶⠛⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⣘⣿⣀⠀⠀⠀⠀⠀⠀⢠⣦⠀⠀⠀⠀⠀
@@ -42,149 +43,168 @@
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⣿⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 </pre>
-			<label for="myFile">Select a file</label>
-			<label class="custom-file-upload btn raised default">
-				<input type="file" />
-				Upload
-			</label>
-			<input class="btn raised default" type="submit" value="Send">
-		</form>
-	</main>
-</body>
-
+        <label for="myFile">Select a file</label>
+        <label class="custom-file-upload btn raised default">
+          <input type="file" />
+          Upload
+        </label>
+        <input class="btn raised default" type="submit" value="Send">
+      </form>
+    </main>
+  </body>
 </html>
 
 <style>
-	.custom-file-upload {
-		border: 1px solid #ccc;
-		display: inline-block;
-		padding: 6px 12px;
-		cursor: pointer;
-		margin-right: 15px;
-	}
+  .custom-file-upload
+  {
+    border: 1px solid #ccc;
+    display: inline-block;
+    padding: 6px 12px;
+    cursor: pointer;
+    margin-right: 15px;
+  }
 
+  input[type="file"]
+  {
+    display: none;
+  }
 
-	input[type="file"] {
-		display: none;
-	}
+  :root
+  {
+    --paper: #FCFCFA;
+    /* window content */
+    --desk: #E4E2DC;
+    /* behind the windows */
+    --chrome: #D4D0C8;
+    /* Windows 2000 grey */
+    --light: #FFFFFF;
+    --mid: #808080;
+    --dark: #404040;
+    --edge: #A3A3A1;
+    --grey: #8E8E8C;
+    --ink: #1F1F1F;
+    --navy: #0A246A;
+    --blue2: #3A6EA5;
+    --blue: #2F2FD6;
+    /* accent: frame, links */
+    --sel: #316AC5;
 
-	:root {
-		--paper: #FCFCFA;
-		/* window content */
-		--desk: #E4E2DC;
-		/* behind the windows */
-		--chrome: #D4D0C8;
-		/* Windows 2000 grey */
-		--light: #FFFFFF;
-		--mid: #808080;
-		--dark: #404040;
-		--edge: #A3A3A1;
-		--grey: #8E8E8C;
-		--ink: #1F1F1F;
-		--navy: #0A246A;
-		--blue2: #3A6EA5;
-		--blue: #2F2FD6;
-		/* accent: frame, links */
-		--sel: #316AC5;
+    --pixel: "DotGothic16", "Courier New", monospace;
+    --ui: Tahoma, Verdana, "Segoe UI", sans-serif;
+    --ascii: ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", "Courier New", monospace;
+  }
 
-		--pixel: "DotGothic16", "Courier New", monospace;
-		--ui: Tahoma, Verdana, "Segoe UI", sans-serif;
-		--ascii: ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", "Courier New", monospace;
-	}
+  body
+  {
+    box-sizing: border-box;
+    margin: 0;
+    font-family: DotGothic16, Helvetica, sans-serif;
+    background-color: #FCFCFA;
+    color: #1F1F1F;
+  }
 
-	body {
-		box-sizing: border-box;
-		margin: 0;
-		font-family: DotGothic16, Helvetica, sans-serif;
-		background-color: #FCFCFA;
-		color: #1F1F1F;
-	}
+  main
+  {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    /* height: 100vh; */
+  }
 
-	main {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		flex-direction: column;
-		/* height: 100vh; */
-	}
+  .btn
+  {
+    font: 12px/1 var(--ui);
+    color: #000;
+    padding: 8px 16px;
+    letter-spacing: 0;
+  }
 
-	.btn {
-		font: 12px/1 var(--ui);
-		color: #000;
-		padding: 8px 16px;
-		letter-spacing: 0;
-	}
+  .btn:hover
+  {
+    color: #000;
+  }
 
-	.btn:hover {
-		color: #000;
-	}
+  .btn:active
+  {
+    border-color: var(--dark) var(--light) var(--light) var(--dark);
+    box-shadow: inset 1px 1px 0 var(--mid);
+  }
 
-	.btn:active {
-		border-color: var(--dark) var(--light) var(--light) var(--dark);
-		box-shadow: inset 1px 1px 0 var(--mid);
-	}
+  .btn.default
+  {
+    outline: 1px solid #000;
+    font-weight: bold;
+  }
 
-	.btn.default {
-		outline: 1px solid #000;
-		font-weight: bold;
-	}
+  .raised
+  {
+    background: var(--chrome);
+    border: 2px solid;
+    border-color: var(--light) var(--dark) var(--dark) var(--light);
+    box-shadow: inset -1px -1px 0 var(--mid), inset 1px 1px 0 #F1EFE9;
+  }
 
-	.raised {
-		background: var(--chrome);
-		border: 2px solid;
-		border-color: var(--light) var(--dark) var(--dark) var(--light);
-		box-shadow: inset -1px -1px 0 var(--mid), inset 1px 1px 0 #F1EFE9;
-	}
+  .tests li a
+  {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 1px 0;
+  }
 
-	.tests li a {
-		display: flex;
-		justify-content: space-between;
-		gap: 20px;
-		padding: 1px 0;
-	}
+  .tests li a span
+  {
+    color: var(--grey);
+  }
 
-	.tests li a span {
-		color: var(--grey);
-	}
+  .tests li a:hover
+  {
+    background: var(--sel);
+    color: #fff;
+  }
 
-	.tests li a:hover {
-		background: var(--sel);
-		color: #fff;
-	}
+  .tests li a:hover span
+  {
+    color: #fff;
+  }
 
-	.tests li a:hover span {
-		color: #fff;
-	}
+  h1
+  {
+    font-size: 7em;
+    margin: 0;
+    padding: 0;
+  }
 
-	h1 {
-		font-size: 7em;
-		margin: 0;
-		padding: 0;
-	}
+  h2
+  {
+    font-size: 3em;
+  }
 
-	h2 {
-		font-size: 3em;
-	}
+  a
+  {
+    color: black;
+    text-decoration: none;
+  }
 
-	a {
-		color: black;
-		text-decoration: none;
-	}
+  p
+  {
+    font-size: 20px;
+  }
 
-	p {
-		font-size: 20px;
-	}
+  label
+  {
+    display: block;
+    padding: 10px 0;
+  }
 
-	label {
-		display: block;
-		padding: 10px 0;
-	}
+  ul
+  {
+    padding: 0;
+  }
 
-	ul {
-		padding: 0;
-	}
-
-	ul li {
-		list-style-type: none;
-	}
+  ul li
+  {
+    list-style-type: none;
+  }
 </style>

@@ -1,20 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internal server error</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Abel&family=DotGothic16&display=swap"
+      rel="stylesheet"
+    >
+  </head>
 
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Internal server error</title>
-	<link rel="preconnect" href="https://fonts.googleapis.com">
- 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
- 	<link href="https://fonts.googleapis.com/css2?family=Abel&family=DotGothic16&display=swap" rel="stylesheet">
-</head>
-
-<body>
-	<main>
-		<h1>500</h1>
-		<p>Internal server error :3</p>
-		<pre>
+  <body>
+    <main>
+      <h1>500</h1>
+      <p>Internal server error :3</p>
+      <pre>
   ,-.       _,---._ __  / \
  /  )    .-'       `./ /   \
 (  (   ,'            `/    /|
@@ -27,62 +29,71 @@
   )  |  \  `.___________|/
   `--'   `--'
 		</pre>
-	</main>
-</body>
-
+    </main>
+  </body>
 </html>
 
 <style>
-	:root {
-		--paper: #FCFCFA;
-		--navy: #0A246A;
-		--ui: Tahoma, Verdana, "Segoe UI", sans-serif;
-		--ascii: ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", "Courier New", monospace;
-	}
+  :root
+  {
+    --paper: #FCFCFA;
+    --navy: #0A246A;
+    --ui: Tahoma, Verdana, "Segoe UI", sans-serif;
+    --ascii: ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", "Courier New", monospace;
+  }
 
-	body {
-		background-color: var(--paper);
-		color: var(--navy);
-		box-sizing: border-box;
-		margin: 0;
-		font-family: var(--ui), Helvetica, sans-serif;
-	}
+  body
+  {
+    background-color: var(--paper);
+    color: var(--navy);
+    box-sizing: border-box;
+    margin: 0;
+    font-family: var(--ui), Helvetica, sans-serif;
+  }
 
-	main {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		flex-direction: column;
-		height: 100vh;
-	}
+  main
+  {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    height: 100vh;
+  }
 
-	h1 {
-		font-size: 7em;
-		margin: 0;
-		padding: 0;
-	}
+  h1
+  {
+    font-size: 7em;
+    margin: 0;
+    padding: 0;
+  }
 
-	pre {
-		color: var(--navy);
-		margin-left: 10px;
-		animation: kitty_move 2s infinite ease-in;
-	}
+  pre
+  {
+    color: var(--navy);
+    margin-left: 10px;
+    animation: kitty_move 2s infinite ease-in;
+  }
 
-	p {
-		font-size: 60px;
-	}
+  p
+  {
+    font-size: 60px;
+  }
 
-	@keyframes kitty_move {
-		0% {
-			margin-left: 0;
-		}
+  @keyframes kitty_move
+  {
+    0%
+    {
+      margin-left: 0;
+    }
 
-		50% {
-			margin-left: 100px;
-		}
+    50%
+    {
+      margin-left: 100px;
+    }
 
-		100% {
-			margin-left: 0;
-		}
-	}
+    100%
+    {
+      margin-left: 0;
+    }
+  }
 </style>

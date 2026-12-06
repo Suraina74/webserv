@@ -1,35 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Yellow</title>
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Abel&family=DotGothic16&display=swap" rel="stylesheet">
-</head>
-<body>
-	<main>
-		<h1>Yellow page</h1>
-	</main>
-</body>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yellow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Abel&family=DotGothic16&display=swap"
+      rel="stylesheet"
+    >
+  </head>
+  <body>
+    <main>
+      <ul class="tests">
+        <li>
+          <a href="index.html">Go back home</a>
+        </li>
+      </ul>
+      <h1>Yellow page</h1>
+    </main>
+  </body>
 </html>
 
 <style>
-	body {
-		background-color: rgb(226, 255, 157);
-		font-family: DotGothic16, Helvetica, sans-serif;
-	}
+  body
+  {
+    background-color: rgb(226, 255, 157);
+    font-family: DotGothic16, Helvetica, sans-serif;
+  }
 
-	h1 {
-		font-size: 7em;
-		color: rgb(236, 145, 0);
-	}
+  h1
+  {
+    font-size: 7em;
+    color: rgb(236, 145, 0);
+  }
 
-	main {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		flex-direction: column;
-	}
+  main
+  {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  ul li
+  {
+    list-style-type: none;
+  }
+
+  .tests li a
+  {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 1px 0;
+  }
+
+  .tests li a span
+  {
+    color: var(--grey);
+  }
+
+  .tests li a:hover
+  {
+    background: var(--sel);
+    color: #6567f4;
+  }
+
+  .tests li a:hover span
+  {
+    color: #6567f4;
+  }
+
+  a
+  {
+    color: rgb(220, 86, 48);
+    text-decoration: none;
+  }
 </style>
