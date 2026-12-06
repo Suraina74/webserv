@@ -1,10 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Internal server error</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+ 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ 	<link href="https://fonts.googleapis.com/css2?family=Abel&family=DotGothic16&display=swap" rel="stylesheet">
 </head>
+
 <body>
 	<main>
 		<h1>500</h1>
@@ -24,15 +29,23 @@
 		</pre>
 	</main>
 </body>
+
 </html>
 
 <style>
+	:root {
+		--paper: #FCFCFA;
+		--navy: #0A246A;
+		--ui: Tahoma, Verdana, "Segoe UI", sans-serif;
+		--ascii: ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", "Courier New", monospace;
+	}
+
 	body {
-		background-color: rgb(255, 233, 244);
-		color: hotpink;
+		background-color: var(--paper);
+		color: var(--navy);
 		box-sizing: border-box;
 		margin: 0;
-		font-family: Arial, Helvetica, sans-serif;
+		font-family: var(--ui), Helvetica, sans-serif;
 	}
 
 	main {
@@ -50,7 +63,7 @@
 	}
 
 	pre {
-		color: hotpink;
+		color: var(--navy);
 		margin-left: 10px;
 		animation: kitty_move 2s infinite ease-in;
 	}
@@ -63,9 +76,11 @@
 		0% {
 			margin-left: 0;
 		}
+
 		50% {
 			margin-left: 100px;
 		}
+
 		100% {
 			margin-left: 0;
 		}
