@@ -23,9 +23,6 @@ CGI::~CGI()
 CGI::CGI(Request &request, const ServerConfig &server, Client& client, Route& route): CGI()
 {
 	_scriptPath = route.fsPath;
-	size_t pyPos = _scriptPath.find(".py/");
-	if (pyPos != string::npos)
-		_scriptPath = _scriptPath.substr(0, pyPos + 3);
 	_requestBody = request.getBody();
 	_clientFd = client.getClientFd();
 	_interpreter = route.interpreter;

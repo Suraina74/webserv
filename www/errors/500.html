@@ -4,96 +4,99 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Internal server error</title>
+    <link rel="icon" type="image/png" href="/icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
       href="https://fonts.googleapis.com/css2?family=Abel&family=DotGothic16&display=swap"
       rel="stylesheet"
     >
-  </head>
+    <style>
+      :root {
+        --paper: #FCFCFA;
+        --ink: #1F1F1F;
+        --navy: #0A246A;
+        --sel: #316AC5;
+      }
 
+      body {
+        margin: 0;
+        background-color: var(--paper);
+        color: var(--ink);
+        font: 1rem/1.5 "DotGothic16", Helvetica, sans-serif;
+      }
+
+      main {
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: .75rem;
+        min-height: 100vh;
+        padding: 2rem 1rem;
+        text-align: center;
+      }
+
+      a {
+        padding: .15rem .4rem;
+        color: inherit;
+        text-decoration: none;
+      }
+
+      a:hover,
+      a:focus-visible {
+        background-color: var(--sel);
+        color: #fff;
+      }
+
+      h1 {
+        margin: 0;
+        color: var(--navy);
+        font-size: clamp(4rem, 17vw, 7rem);
+        line-height: 1.1;
+      }
+
+      p {
+        margin: 0;
+        font-size: 1.25rem;
+      }
+
+      pre {
+        margin: .5rem 0 0;
+        color: var(--navy);
+        font: clamp(.65rem, 3vw, .875rem)/1.2 ui-monospace, Menlo, Consolas, monospace;
+        text-align: left;
+        animation: kitty-move 2s infinite ease-in-out alternate;
+      }
+
+      @keyframes kitty-move {
+        from { transform: translateX(-.5rem); }
+        to { transform: translateX(.5rem); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        pre { animation: none; }
+      }
+    </style>
+  </head>
   <body>
     <main>
+      <a href="/index.html">Go back home</a>
       <h1>500</h1>
       <p>Internal server error :3</p>
-      <pre>
+      <pre aria-hidden="true">
   ,-.       _,---._ __  / \
- /  )    .-'       `./ /   \
-(  (   ,'            `/    /|
- \  `-"             \'\   / |
+ /  )    .-&#x27;       `./ /   \
+(  (   ,&#x27;            `/    /|
+ \  `-&quot;             \&#x27;\   / |
   `.              ,  \ \ /  |
-   /`.          ,'-`----Y   |
-  (            ;        |   '
-  |  ,-.    ,-'         |  /
+   /`.          ,&#x27;-`----Y   |
+  (            ;        |   &#x27;
+  |  ,-.    ,-&#x27;         |  /
   |  | (   |        500 | /
   )  |  \  `.___________|/
-  `--'   `--'
-		</pre>
+  `--&#x27;   `--&#x27;</pre>
     </main>
   </body>
 </html>
-
-<style>
-  :root
-  {
-    --paper: #FCFCFA;
-    --navy: #0A246A;
-    --ui: Tahoma, Verdana, "Segoe UI", sans-serif;
-    --ascii: ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", "Courier New", monospace;
-  }
-
-  body
-  {
-    background-color: var(--paper);
-    color: var(--navy);
-    box-sizing: border-box;
-    margin: 0;
-    font-family: var(--ui), Helvetica, sans-serif;
-  }
-
-  main
-  {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    height: 100vh;
-  }
-
-  h1
-  {
-    font-size: 7em;
-    margin: 0;
-    padding: 0;
-  }
-
-  pre
-  {
-    color: var(--navy);
-    margin-left: 10px;
-    animation: kitty_move 2s infinite ease-in;
-  }
-
-  p
-  {
-    font-size: 60px;
-  }
-
-  @keyframes kitty_move
-  {
-    0%
-    {
-      margin-left: 0;
-    }
-
-    50%
-    {
-      margin-left: 100px;
-    }
-
-    100%
-    {
-      margin-left: 0;
-    }
-  }
-</style>

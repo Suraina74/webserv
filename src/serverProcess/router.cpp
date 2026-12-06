@@ -107,7 +107,20 @@ void setRouteAction(Route& route, Request& request, const ServerConfig& server)
 				route.status = InternalServerError;//config error, not client's fault
 				return ;
 			}
-			route.action = R_CGI;//still need to check fsPathStat when constructing CGI obj
+
+			// Check the script file before passing it to CGI.
+			size_t pathInfo = route.fsPath.find(".py/");
+			if (pathInfo != string::npos)
+				route.fsPath.erase(pathInfo + 3);
+			struct stat scriptStat;
+			if (!checkPathStat(route.fsPath, route, scriptStat))
+				return;
+			if (!S_ISREG(scriptStat.st_mode))
+			{
+				route.status = Forbidden;
+				return;
+			}
+			route.action = R_CGI;
 			return;
 		}
 	}
