@@ -48,7 +48,7 @@ int	Client::timer(chrono::steady_clock::time_point time_cur, chrono::steady_cloc
 {
 	auto time_to_check = time_cur - time_after_action;
 
-	if (time_to_check > chrono::milliseconds(CLIENT_TIMEOUT))
+	if (time_to_check > chrono::milliseconds(TIMEOUT))
 	{
 		_request.setStatus(RequestTimeout);
 		cout << "max timeout reached, client " << _fd << " kicked out" << endl;

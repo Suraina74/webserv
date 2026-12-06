@@ -48,7 +48,7 @@ int eventLoop(ServerInfo &eloop)
 	while (1)
 	{
 		//getPfds().data() returns &pfds[0], one array with listen and client fds
-		int ready = poll(eloop.getPfds().data(), eloop.getPfds().size(), POLL_TIMEOUT);
+		int ready = poll(eloop.getPfds().data(), eloop.getPfds().size(), TIMEOUT);
 
 		if (ready == -1)
 		{

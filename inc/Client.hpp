@@ -4,8 +4,7 @@
 #include <poll.h>
 #include <chrono>
 
-#define POLL_TIMEOUT 100
-#define CLIENT_TIMEOUT 60000
+#define TIMEOUT 1000
 
 using namespace std;
 
