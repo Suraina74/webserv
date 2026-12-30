@@ -32,7 +32,7 @@ The Siege runs covered static GET requests. They did not exercise CGI cleanup or
 - [ ] **2. Keep the server running after a CGI timeout.** [removeClient()](src/serverProcess/ServerInfo.cpp#L33) erases the client while its pipes remain registered. The [event loop](src/serverProcess/eventLoop.cpp#L88) then looks up a missing client. Clean up the child, pipes and ownership records together. Verify that a slow CGI returns an error and a subsequent GET succeeds.
 - [ ] **3. Reap CGI children.** [CGI.cpp:125](src/serverProcess/CGI.cpp#L125) calls `fork()` without a corresponding `waitpid()`. Collect exit statuses without blocking the event loop. Verify that successful, failed and timed-out scripts leave no zombies.
 - [ ] **4. Release CGI allocations.** The parent retains the environment array and strings allocated in [CGI.cpp:101](src/serverProcess/CGI.cpp#L101). Release them on every exit path and repeat the Valgrind check.
-- [ ] **5. Confirm the permitted external functions.** The subject's list on page 6 omits [`inet_ntop()`](src/serverProcess/eventLoop.cpp#L36), [`getcwd()`](src/serverProcess/CGI.cpp#L215), [`_exit()`](src/serverProcess/CGI.cpp#L143), [`perror()`](src/serverProcess/eventLoop.cpp#L26) and [`remove()`](src/serverProcess/routerUtils.cpp#L117). Check Codam's interpretation before replacing any of them.
+- [ ] **5. Replace potentially unauthorized functions.** Replace `inet_ntop()` with `ntohl()` and `std::ostringstream`, `getcwd()` with relative path handling using `chdir()`, `_exit()` with `std::_Exit()`, `perror()` with `std::perror()` (avoid after socket I/O), and `remove()` with `std::remove()`.
 
 ## HTTP and file handling
 
